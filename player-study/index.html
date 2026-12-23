@@ -182,4 +182,34 @@ s.onchange=()=>jump(+s.value);
 s.onpointermove=e=>{if(!e.buttons){let r=s.getBoundingClientRect();preview(Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*total))}};
 s.onpointercancel=s.onpointerleave=s.onblur=()=>{tip.hidden=true};
 layout()
-</script></html>
+</script><script>
+(()=>{
+  if(location.origin!=='https://kodiak-10.github.io'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  const self=new URLSearchParams(location.search).get('self')==='1';
+  try{
+    if(self)localStorage.setItem('player-study-exclude','1');
+    if(localStorage.getItem('player-study-exclude')==='1')return;
+  }catch{if(self)return}
+  const sent=new Set();
+  function record(name){
+    if(sent.has(name))return;
+    sent.add(name);
+    fetch('https://xiongwen-player-study.finebarracuda2.chatgpt.site/count',{
+      method:'POST',body:name,mode:'no-cors',credentials:'omit',
+      keepalive:true,referrerPolicy:'no-referrer'
+    }).catch(()=>{});
+  }
+  function visible(){if(document.visibilityState==='visible')record('views')}
+  visible();
+  document.addEventListener('visibilitychange',visible);
+  document.addEventListener('click',event=>{
+    if(!event.isTrusted)return;
+    const a=event.target.closest('a,button');
+    if(!a)return;
+    if(a.matches('a[href="#demo"]'))record('demos');
+    if(a.matches('#mode button:nth-child(2)[aria-pressed="false"]'))record('study');
+    if(a.matches('#chapters a'))record('chapters');
+  },true);
+})();
+</script>
+</html>
