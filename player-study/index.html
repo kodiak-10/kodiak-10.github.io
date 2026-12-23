@@ -1,0 +1,175 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="author" content="熊文 · 宁夏大学"><title>熊文 · 宁夏大学｜从看视频，到学知识。｜B 站播放器体验探索</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;color:#172337;font:16px/1.85 "PingFang SC","Microsoft YaHei",sans-serif;--p:#fb6899;--b:#00abe5;--ink:#172337}h1,h2,h3,p,figure{margin:0}a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none;padding:0}a:hover,button:hover{color:#007fac}header{background:#fffffffa;position:sticky;top:0;z-index:5;border-bottom:1px solid #eaf0f6}main,nav,.hero,footer{width:min(1100px,89%);margin:auto}nav,nav div,.row,.links,footer,.bar,.toggle{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{height:70px;font-size:14px}nav div{gap:32px}nav b{font-size:17px;display:flex;align-items:center;gap:10px}.cta{display:inline-flex;gap:10px;align-items:center;background:#009fd8;color:white!important;border-radius:30px;padding:11px 25px;font-weight:600;box-shadow:0 6px 16px #00aeec21}.cta:hover{background:#008abf}nav .cta{padding:6px 18px}.cover{background:radial-gradient(ellipse at 90% 96%,#ffe6f0,transparent 42%),linear-gradient(118deg,#effbff,#f3fbff 55%,#e1f6ff);position:relative;overflow:hidden}.cover:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#5cb0ce14 1px,transparent 1px),linear-gradient(90deg,#5cb0ce14 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(110deg,transparent 15%,#000)}
+.hero{position:relative;display:grid;grid-template-columns:47% 53%;align-items:center;padding:70px 0 78px}.art{width:107%;margin-left:-3%}.small,mark{font:700 13px/1.6 -apple-system,sans-serif;letter-spacing:1.5px;color:#0079a5;background:none}.small:before{content:"";display:inline-block;width:24px;height:3px;vertical-align:middle;margin-right:10px;background:var(--b)}h1{font-size:clamp(54px,6.5vw,88px);line-height:1.16;letter-spacing:-.055em;margin:23px 0}em{color:var(--p);font-style:normal;position:relative}em svg{position:absolute;bottom:-5%;left:0;width:105%}.hero p{font-size:18px;color:#475d73}.links{margin-top:32px;justify-content:start;gap:28px;font-size:15px}.links a:last-child{border-bottom:1px solid #9caabb}section{padding:78px 0;border-bottom:1px solid #e4eaf1}h2{font-size:clamp(28px,3vw,40px);line-height:1.35;letter-spacing:-.04em;margin:10px 0 20px}p{color:#4d5d72}p+p{margin-top:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}.start{grid-template-columns:1.15fr 1fr;gap:7%;align-items:center}.sheet{background:#f1faff;border-radius:22px;padding:32px;position:relative}.sheet:before{content:"";position:absolute;top:-10px;left:40%;background:#ffc2d6aa;width:92px;height:24px;transform:rotate(-5deg)}.sheet div{padding:12px 0;border-bottom:1px dashed #c7e3ed}.sheet b{color:#007da8;margin-right:20px}.sheet div:last-child{border:none}.grid:not(.start){margin-top:32px}figure button{display:block;width:100%;background:#f2f6fa;padding:18px;border-radius:16px;position:relative}img{display:block;width:100%;border-radius:10px}figure button:after{content:'放大 ↗';position:absolute;bottom:28px;left:28px;background:#162337dd;color:white;padding:3px 14px;border-radius:22px;font-size:13px}h3{font-size:21px;margin:16px 0 6px}aside{margin-top:28px;border-left:4px solid var(--p);background:#fff4f8;padding:18px 24px;border-radius:0 12px 12px 0}dialog{max-width:min(94vw,900px);padding:0;border:0;border-radius:12px}dialog::backdrop{background:#0c1726ce}dialog button{position:fixed;top:12px;right:16px;border-radius:50%;background:#fff;width:44px;height:44px;font-size:24px}.toggle{justify-content:start;gap:0;background:#edf2f6;padding:4px;border-radius:13px;font-size:14px}.toggle button{padding:7px 15px;border-radius:10px}.toggle [aria-pressed=true]{background:white;color:#00789f;box-shadow:0 2px 6px #12233314;font-weight:600}.row{margin:26px 0 16px;flex-wrap:wrap}.stage{display:grid;grid-template-columns:1.9fr 1fr;border:1px solid #dce5ed;border-radius:18px;overflow:hidden;background:white;box-shadow:0 13px 38px #17345e0c}.screen{background:radial-gradient(ellipse at 20% 0%,#254976,transparent 80%),#101b30;color:white;position:relative;min-height:330px;display:flex;align-items:center;padding:6% 7% 92px}.slide{width:100%}.slide b{color:#7fdcff;letter-spacing:2px;font:600 12px monospace}.slide h3{font-size:clamp(26px,3vw,42px);line-height:1.3;margin:14px 0}.slide p{color:#d0e5fa}.controls{position:absolute;bottom:5px;left:5%;width:90%}.seek{position:relative;height:44px;display:flex;align-items:center}input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.seek:focus-within{outline:1px dotted #fff8}.line{width:100%;height:5px;border-radius:6px;background:linear-gradient(to right,var(--p) var(--x),#ffffff42 var(--x));position:relative}.line:after,.line i{content:'';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;border-radius:50%;width:8px;height:8px}.line:after{left:var(--x);width:14px;height:14px;background:var(--p)}.tip{position:absolute;bottom:40px;transform:translateX(-50%);color:#152037;background:white;white-space:nowrap;padding:4px 10px;border-radius:8px;font-size:13px}.bar{font-size:13px;gap:10px}.bar button{min-width:44px;min-height:44px}.bar span{margin-right:auto}.side{padding:18px}.side strong{color:#007ca7}.side p{font-size:14px;margin:6px 0 12px}.side button{text-align:left;display:block;width:100%;padding:10px;border-radius:8px;font-size:14px}.side button b{font-family:monospace;margin-right:14px}.side .on{background:#e6f8ff;color:#00739e;font-weight:bold}.phone{max-width:390px;margin:auto;border:7px solid #172337;border-radius:28px}.phone,.basic{grid-template-columns:1fr}.basic .side,.basic i,.basic #drawer{display:none}.phone .screen{min-height:262px}.phone h3{font-size:25px}.phone p{font-size:14px}.caption{font-size:13px;margin-top:17px;color:#627286}.test{margin-top:28px}.test div{display:grid;grid-template-columns:190px 1fr;padding:18px 0;border-top:1px solid #dee7ef}.end{background:#ebfaff;padding:44px;margin-top:36px;border-radius:18px;font-size:23px;font-weight:bold}footer{padding:34px 0;font-size:14px;color:#55667b}details{margin-top:24px;font-size:14px}summary{cursor:pointer}details a{color:#0079a5;text-decoration:underline;margin-right:16px}
+@media(max-width:800px){nav div a:not(.cta){display:none}.hero,.grid,.stage{grid-template-columns:1fr}.hero{padding:46px 0 12px}.art{width:100%;max-width:480px;margin:0 auto}.hero p{font-size:16px}h1{font-size:clamp(52px,12vw,68px)}section{padding:48px 0}.grid{gap:28px}.sheet{padding:20px}.test div{display:block}.test b{display:block;margin-bottom:4px}.end{font-size:18px;padding:24px}.screen{min-height:265px}.slide p{font-size:14px}.row{gap:10px}.toggle button{padding:7px 12px}nav b{font-size:14px}nav .cta{padding:8px 14px}nav{height:60px}.links{gap:20px}.links .cta{padding:10px 18px}mark{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:1100px 880px;margin:42px}
+@media print{body{font-size:15px;line-height:1.6}aside{margin-top:16px;padding:12px 20px}.caption{margin-top:10px}.hero{padding:110px 0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,.links,footer,dialog,figure button:after,.row{display:none}section{break-before:page;padding:20px 0;border:none}main,.hero{width:100%}.cover{margin-top:46px}h2{font-size:32px}figure button{padding:6px}figure img{max-height:329px;object-fit:contain}.grid:not(.start){margin-top:16px}.stage{max-width:none;grid-template-columns:1.75fr 1fr;border:1px solid #ddd;margin-top:24px}.stage .screen{min-height:335px}.end{padding:24px}.test div{padding:13px 0}.start{padding-top:140px}}
+</style>
+<header><nav><a href="#top"><b><svg width="34" height="32" viewBox="0 0 34 32" fill="none" stroke="#fb6899" stroke-width="3" stroke-linecap="round"><path d="M8 2l6 6m12-6-6 6"/><rect x="2" y="8" width="30" height="21" rx="5"/><path d="M10 19l3-2m8 0 3 2"/></svg>播放器体验研究</b></a><div><a href="#story">学习场景</a><a href="#proof">用户声音</a><a href="#plan">验证计划</a><a class="cta" href="#demo">体验原型 ↗</a></div></nav></header>
+<div class="cover" id="top"><div class="hero"><div><div class="small">熊文　/　宁夏大学</div><h1>从看视频，<br>到<em>学知识<svg viewBox="0 0 270 18"><path d="M6 14Q93 -2 261 9" fill="none" stroke="#ff91b4" stroke-width="6" stroke-linecap="round"/></svg></em>。</h1><p><strong>B 站播放器学习模式设计</strong><br>以我正在学的斯坦福 CS329Z 第二讲为例</p><div class="printcredit printonly">© 2026 熊文 · 宁夏大学　｜　个人概念设计，引用素材归原权利人所有</div><div class="links"><a class="cta" href="#demo">▶　体验学习模式</a><a href="#story">阅读我的思考 ↓</a></div></div>
+<svg class="art" viewBox="0 0 600 450" role="img" aria-label="戴学士帽的蓝色小电视坐在分段进度条上">
+<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#68cef0"/></pattern></defs>
+<ellipse cx="298" cy="395" rx="211" ry="16" fill="#668cbf" opacity=".13"/><circle cx="300" cy="219" r="180" fill="#fff" opacity=".7"/><path d="M92 300a170 170 0 0 1 138-193v193" fill="url(#dots)"/>
+<g stroke="#172337" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M76 165q27-3 30-36 6 32 32 33-27 6-28 36-8-31-34-33Z" fill="#ffdb62"/><path d="M490 253q21-4 24-26 3 22 24 26-21 4-24 26-3-22-24-26Z" fill="#ff83ac"/>
+<g transform="rotate(-8 284 230)">
+<path d="M229 157l-51-64q-9-17 10-20 6-1 13 8l51 67m43-1 46-65q12-13 22-2 6 7-1 17l-44 64" fill="#fff"/>
+<rect x="177" y="151" width="286" height="188" rx="39" fill="#008ec7"/><path d="M429 188h34m-34 109h34" stroke-width="3"/>
+<rect x="145" y="143" width="289" height="190" rx="38" fill="#50d4fa"/><rect x="167" y="166" width="245" height="142" rx="23" fill="#fff"/><path d="M169 212v-23q0-22 23-22h195q20 0 23 17H197q-15 0-15 19v99q-14-5-14-23" fill="#dff4fb" stroke="none"/>
+<path d="M220 231l34-15m72 0 33 15" stroke-width="12"/><path d="M266 250q8 22 24 4 16 18 24-4" fill="none" stroke-width="6"/>
+<path d="M215 254h16m117 0h16" stroke="#ff92b5" stroke-width="11"/>
+<g transform="rotate(22 390 115)"><path d="M310 83v54q76-27 158 0V83" fill="#364967"/><path d="M255 71l138-49 137 49-137 48Z" fill="#21324d"/><path d="M525 73v84" stroke="#efae24"/><circle cx="525" cy="154" r="9" fill="#ffda68"/><path d="M519 163l-8 30h28l-8-30Z" fill="#ffda68"/></g></g>
+<g transform="rotate(4 247 360)"><rect x="54" y="328" width="479" height="65" rx="32" fill="#172337"/><rect x="52" y="321" width="479" height="65" rx="32" fill="white"/><path d="M79 341v25l22-12Z" fill="#172337"/><path d="M126 354H501" stroke="#d3dce9" stroke-width="9"/><path d="M126 354H344" stroke="#fb6899" stroke-width="9"/><path d="M205 345v18m77-18v18m153-18v18" stroke="white" stroke-width="6"/><circle cx="344" cy="354" r="13" fill="#fb6899" stroke="white" stroke-width="4"/><path d="M352 360l45 17-18 6-7 20Z" fill="#fff" stroke-width="4"/></g>
+<path d="M62 232l-20-4m26 24-20 10m419-208 12-19m5 34 21-10" stroke="#00afe7" stroke-width="7"/></g></svg></div></div>
+<main><section id="story" class="grid start"><div><mark>01　/　学习场景</mark><h2>我记得老师讲过，<br>却记不住在第几分钟。</h2><p>在 Mac 和手机上看 B 站，我一直很满意。最近跟着斯坦福 CS329Z 学 AI 智能体，又遇到了以前看黑马程序员课程时的那道难题。</p><p>右侧选集能帮我找到第二讲。可这节课有 55 分 15 秒，如果我只想重听老师怎么把一串 Token 的概率拆成一项项相乘，该往哪儿拖？</p><p>我想先看清这节课分几段，复习时还能顺着知识点，直接回到那一页公式。</p></div><figure class="course"><button aria-label="放大 CS329Z 第二讲播放页"><img src="4.png" alt="B 站 CS329Z 中配版播放页，右侧选中第二讲，时长 55 分 15 秒"></button><figcaption>图 1　我的听课截图 · B 站中配版 CS329Z 第二讲</figcaption></figure></section>
+<section id="proof"><mark>02　/　用户声音</mark><h2>还有谁在找类似的工具？</h2><p>我和身边的同学聊过，也在小红书搜索了 B 站插件。我先留意到两篇笔记。</p>
+<div class="grid"><figure><button aria-label="放大用户求助截图"><img src="0.png" alt="小红书用户求助，评论询问手机能否使用"></button><h3>“手机可以用吗”</h3><p>一位用户找能总结 B 站视频的 AI 工具。有人回复自己做了一个，另一位紧接着就问手机能不能用。</p></figure><figure><button aria-label="放大 Bilitato 插件截图"><img src="1.png" alt="Bilitato 开发者介绍制作插件的经历"></button><h3>为了找回重点，他做了一个插件</h3><p>Bilitato 的作者在求职时用 B 站补 AI 知识，看完长视频却想不起重点在哪。他花了三周做出一款能总结和分段的 Chrome 插件。</p></figure></div>
+<aside>这些截图能说明有人主动找工具，也有人动手解决了自己的困难。收藏数不能当成安装量，我也还不知道有多少人想要进度条分段。</aside><p class="caption">图 2　小红书笔记截取于 2026 年 12 月 23 日 · 个人观察，未开展系统访谈或问卷调查</p></section>
+<section><mark>03　/　需求取舍</mark><h2>同样是“求总结”，想解决的事却不同</h2><p>接着找到的两篇笔记，让我重新考虑播放器能帮到哪一步。</p><div class="grid"><figure><button aria-label="放大批量总结截图"><img src="2.png" alt="BiliDoc 插件分享，提及黑马课程和配置步骤"></button><h3>课太多，想先筛一遍</h3><p>一位博主转述了学黑马大模型课的经历。面对成套课程，开发者做了批量总结插件，使用前要安装扩展、配置模型接口。</p></figure><figure><button aria-label="放大网课笔记截图"><img src="3.png" alt="用户分享借助 AI 整理一小时网课笔记的过程"></button><h3>听课跟不上，想课后再整理</h3><p>另一位用户觉得边听边记容易掉队，于是把网课交给外部 AI，要求略过闲聊，整理出重点和带时间的字幕。</p></figure></div><aside>批量筛课、整理笔记都可以在播放页外完成。唯独“找到讲解并马上接着看”，需要内容和播放位置紧密配合。我选择先做这一件事。</aside></section>
+<section id="idea"><mark>04　/　我的设计</mark><h2>这次看视频，我想自己选「学习模式」</h2><p>B 站已有 UP 主分段功能。2023 年，网页版还测试过从 AI 总结跳到视频对应位置。我在意的是，看一节没有讲内目录的课时，能不能由我决定，临时给它加上章节？</p>
+<p>我经常在 B 站看海外公开课。搬到另一个平台后，原课的目录未必一起保留下来。即使 UP 主没有手动打点，我也希望能在播放器里直接分段，省去找插件、安装和配置的步骤。</p>
+<div class="test"><div><b>平时看视频</b>学习模式默认关闭。点开一节课时，是否需要目录，由我自己决定。</div><div><b>打开学习模式</b>如果 UP 主已经做了章节，就先用现有目录。当前视频没有章节时，自动用 AI 生成带时间点的标题和简短概览，标出来源，无需 UP 主补录。</div><div><b>找回某一段</b>拖动进度条时预览章节名。手机竖屏时目录放在画面下方，横屏时从右侧展开，选完收起。电脑上可以把目录留在右侧。</div><div><b>退出学习模式</b>收起目录和进度条标记，继续从当前画面观看。个人选择不改动 UP 主的投稿，也不影响其他人。</div></div>
+<p class="caption">立项前，我会先核对同一节课在手机和电脑上的现有入口与覆盖情况。如果已经能自动分段，只是不好找，我会优先改入口。</p>
+<details open><summary>参考资料</summary><a href="https://www.bilibili.com/video/BV1vL411G7N7/">进度条分段教程 ↗</a><a href="https://m.chinaz.com/2023/1024/1569327.shtml">AI 总结测试报道 ↗</a></details></section>
+<style>.stage{position:relative}.wide,.closed{grid-template-columns:1fr}.closed .side{display:none}.wide:not(.closed):not(.basic) .side{position:absolute;inset:0 0 0 auto;background:white;overflow:auto;width:min(82%,330px);z-index:2}.wide .screen{min-height:355px}.wide .side:before{content:"横屏目录";display:block;font-size:12px;color:#637689}.wide #close{float:right;width:44px;height:44px}.stage:not(.wide) #close{display:none}.wide .slide{max-width:530px}@media(max-width:800px){.stage:not(.wide):not(.phone){grid-template-columns:56% 44%}.stage.basic,.stage.closed{display:block!important}.stage:not(.wide):not(.phone) .side{padding:8px}.stage:not(.wide):not(.phone) .slide h3{font-size:19px}.stage:not(.wide):not(.phone) .bar{gap:0;flex-wrap:wrap}.stage:not(.wide):not(.phone) .screen{padding-bottom:145px}.stage:not(.wide):not(.phone) .tip{white-space:normal;min-width:120px}}@media print{.stage.phone{grid-template-columns:1.75fr 1fr}.stage.phone h3{font-size:30px}.stage.phone{border-radius:16px}}</style>
+<style>
+.course figcaption{color:#576b80;font-size:13px;margin-top:10px}.course button{padding:10px}.course button:after{bottom:15px;left:15px}.grid.start{grid-template-columns:1fr 1.18fr;gap:5%}
+#demo .stage{align-items:stretch;min-width:0}
+#demo .screen{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:0;min-height:0;background:#101a2a}
+#demo .slide{position:relative;max-width:none;display:grid;align-items:center;aspect-ratio:16/9;flex:auto;background:#070d14;min-width:0}
+.frame{position:absolute;inset:0;cursor:zoom-in;width:100%;height:100%}.frame img{height:100%;object-fit:contain;border-radius:0}
+#notes{padding:8%;background:linear-gradient(125deg,#203b61,#101a2a);align-content:center;height:100%}
+#demo .controls{position:static;width:auto;margin:0 5%;padding-bottom:6px}
+#demo .bar{gap:6px;flex-wrap:nowrap;font-variant-numeric:tabular-nums}
+#demo .bar button{font-size:14px}#demo .seek{height:38px}#demo .line i{width:5px;height:7px;border-radius:1px}
+#demo .side{min-width:0;display:flex;flex-direction:column}
+#demo .closed .side,#demo .basic .side{display:none}
+#demo #chapters{position:relative;overflow:auto;max-height:312px;scrollbar-width:thin;scrollbar-color:#aac5d7 transparent}
+#chapters button{display:flex;line-height:1.45;align-items:baseline;min-height:44px}#chapters button b{flex:none}.wide #close{position:absolute;right:8px;top:0}
+#demo .wide .side{max-height:100%;overflow:auto}#demo .wide #chapters{flex-shrink:0;max-height:none;overflow:visible}
+#demo .wide .side:before{display:none}#demo .wide{max-width:750px;margin:auto}
+#demo .basic.desktop,#demo .closed.desktop{max-width:764px;margin:auto}
+#demo .bar a{color:#84dcff;white-space:nowrap;padding:8px 0}#demo .bar a:hover{text-decoration:underline}
+#demo .tip{bottom:39px;max-width:100%;white-space:normal;line-height:1.5;pointer-events:none;box-shadow:0 2px 9px #0002}
+#demo .caption a{color:#00769c;text-decoration:underline}
+#demo .caption{max-width:920px}
+#demo .phone #notes{padding:16px}#demo .phone h3{margin:6px 0;font-size:19px}
+#demo .phone .bar{font-size:12px}#demo #play{font-size:16px}#demo .bar span{white-space:nowrap}
+#demo .phone .bar button{font-size:12px}
+#demo .phone .side p{margin:5px 0}
+#demo .phone #chapters{max-height:237px}
+#demo .side p{line-height:1.65}
+#demo .screen .bar button:hover{color:#7fdcff}
+#demo .side strong{display:block}
+#demo .slide #notes h3{font-size:clamp(18px,2.4vw,30px)}
+#demo .phone .slide #notes h3{font-size:18px}
+#demo .slide #notes p{line-height:1.6}
+.printonly{display:none}
+@media(max-width:800px){.grid.start{grid-template-columns:1fr;gap:20px}#demo .desktop:not(.closed):not(.basic){grid-template-columns:1fr}#demo .desktop #chapters{max-height:200px}#demo .desktop .side{padding:15px}#demo .wide .slide{min-height:215px}#demo .desktop .bar{font-size:12px}#demo .bar button{min-width:36px}#demo .controls{margin:0 3%}#demo .slide #notes{padding:16px}#demo .tip{min-width:140px}}
+@media(max-width:375px){#demo .bar{font-size:11px!important;gap:2px}#demo .bar button{min-width:34px;font-size:12px}#demo .phone{border-width:4px}#demo .slide #notes p{font-size:13px}}
+@media print{#demo #chapters{max-height:none;overflow:visible}#demo #chapters button{min-height:0;padding:6px;font-size:13px}#demo .stage{grid-template-columns:1.85fr 1fr}#demo .side{padding:14px}#demo .side p{font-size:13px}.printonly{display:block}.webonly{display:none}.grid.start{padding-top:100px}.course img{max-height:none}#demo #play,#demo #drawer{display:none}#demo .side strong{font-size:15px}}
+</style>
+<style>
+#demo .slide{aspect-ratio:16/9;flex:none;min-height:0}
+#demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#080e19}
+#demo .frame{cursor:pointer}
+#demo .frame span{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);background:#102135eb;color:white;padding:8px 20px;border-radius:30px;font-size:14px;white-space:nowrap}
+#demo .screen{align-self:stretch;justify-content:center}
+#demo .stage{margin-top:0}
+#demo .bar{min-height:43px;line-height:1.3}
+#demo .bar span{white-space:normal}
+#demo .basic .controls{display:none}
+#demo .basic .slide{flex:0 0 auto}
+#demo .side p{font-size:13px}
+#demo .side strong{font-size:15px}
+#demo .tip{z-index:2}
+#demo #mode{background:#edf3f7}
+#demo #mode button{min-height:44px}
+#demo #mode button:last-child[aria-pressed=true]{background:#007eab;color:white}
+#demo #device button{min-height:44px}
+#demo .bar b{font-weight:500;color:#ff9fbe}
+#demo .row{gap:10px}
+#demo .source{color:#00799f;font-size:12px;font-weight:600;line-height:1.7}
+#demo #chapters{max-height:320px}
+#demo .wide #chapters{max-height:none}
+#demo .wide .side{padding:12px 18px}
+#demo .wide #close{z-index:1;background:white;border-radius:20px}
+#demo .wide .side strong{padding-right:24px}
+#demo .wide #chapters{padding-bottom:36px}
+#demo .phone #chapters{max-height:220px}
+#demo #chapters a{display:flex;align-items:baseline;line-height:1.45;min-height:44px;padding:10px;border-radius:8px;font-size:14px}
+#demo #chapters a b{min-width:46px;margin-right:12px;font:600 13px monospace}
+#demo #chapters a:hover{background:#effaff;color:#006e94}
+#demo .phone .bar{font-size:12px}
+footer{line-height:1.8}footer a{white-space:nowrap}
+@media(max-width:800px){#demo .wide .slide{min-height:0}#demo .bar{font-size:12px}#demo .toggle button{padding:6px 10px}#demo .wide .side{width:90%}#demo .wide .side p,#demo .wide .source{display:none}#demo .row{justify-content:center}#demo .desktop #chapters{max-height:220px}#demo .wide .side strong{font-size:13px}#demo .wide #chapters a{font-size:13px}#demo .phone .bar button{min-width:36px}#demo .frame span{font-size:12px;padding:6px 14px}}
+@media print{#demo #chapters{max-height:none}#demo #chapters a{padding:5px;min-height:0;font-size:13px}#demo .frame span{display:none}#demo .stage{grid-template-columns:1.85fr 1fr}#demo .side{padding:15px}#demo .slide{flex:none}#demo .bar{min-height:36px}#demo .caption{line-height:1.55}#idea .test div{padding:12px 0}.hero{padding:86px 0}.printcredit{font-size:13px;color:#475d73;margin-top:22px}}
+</style>
+<section id="demo"><mark>05　/　学习模式原型</mark><h2>以我正在看的 CS329Z 第二讲为例</h2><p>我在 B 站看的是《面向智能体开发者的大模型：上下文工程》。这节课有 55 分钟，复习时我想先重听 Token 序列概率的公式，再跳到老师讲采样和温度的地方。</p><p class="webonly">打开「学习模式」，点「采样与温度」，就能从 05:33 开始看原课。想找别的内容，也可以拖动选段条预览。</p><p class="printonly">图 3　开启学习模式后，我可以在约 03:11 找回公式，接着点击右侧「采样与温度」，从 05:33 继续听课。目录可点击。</p>
+<div class="row"><div class="toggle" id="device"><button>手机竖屏</button><button>手机横屏</button><button>电脑端</button></div><div class="toggle" id="mode"><button>普通模式</button><button>学习模式</button></div></div>
+<div class="stage" id="stage"><div class="screen"><div class="slide" id="display"><button class="frame" id="poster" aria-label="从 03:11 播放 CS329Z 第二讲原课"><img src="6.png" alt="我在 B 站观看 CS329Z 时截下的 Token 序列概率公式"><span>▶　从 03:11 播放原课</span></button></div><div class="controls"><div class="seek"><div class="line" id="line"></div><div style="pointer-events:none" class="tip" id="tip" hidden></div><input type="range" min="0" max="3314" value="191" id="seek" aria-label="按时间选段"></div><div class="bar"><span>选段　<b id="clock"></b></span><a target="_blank" rel="noopener noreferrer" id="original">去 B 站 ↗</a><button id="drawer">章节</button></div></div></div><div class="side"><button aria-label="关闭横屏目录" id="close">×</button><strong>✦ 第二讲 · 12 个章节</strong><div class="source">AI 分段效果示例 · 目录由我整理</div><p>从逐个预测 Token 讲起，拆解模型的训练与推理，最后讨论如何为智能体选择上下文。</p><div id="chapters"></div></div></div>
+<p class="caption"><a href="https://www.bilibili.com/video/BV1LaW36WEEk/?p=2" target="_blank" rel="noreferrer">B 站中配版 · 常青藤名校课</a>　/　<a href="https://cs329z.stanford.edu/" target="_blank" rel="noreferrer">斯坦福 CS329Z</a>　·　面向智能体开发者的大模型：上下文工程<br><span class="webonly">图 3　我在 B 站学习第二讲时的回看场景。原视频由 B 站联网播放，默认静音，可在播放器内开启声音。下方选段条只标注选中的位置，实际播放进度看视频内的进度条。<br></span>我根据中配版预览整理了 12 个近似定位点，用来展示自动分段后的体验。原型未接入实时 AI。</p></section>
+<section id="plan"><mark>06　/　验证计划</mark><h2>我会用什么证据决定是否上线？</h2><p>我会先找最近用手机看过课程、回去找过某段讲解的人。请他们打开上次的课程，演示当时怎么找，记录哪些地方需要反复试。也邀请能顺利找到的人，看看现有方式在哪些情况下已经够用。</p>
+<div class="test"><div><b>判断需求规模</b>先统计近 30 天看过缺少章节的课程的人数，再抽样了解其中有多少人需要回找、多久遇到一次困难。反复拖动也可能是在跟练，不能直接算作查找失败。</div><div><b>先做任务测试</b>用难度相近的两节课，交替安排普通时间轴和章节导航。让参与者找回一页指定公式，记录首次找到正确画面的耗时和成功比例。用另一节课交叉测试，避免记住时间点。</div><div><b>再做 A/B 测试</b>同一批课程按用户随机分组。A 组保留当前体验，B 组提供默认关闭的学习模式。单独看顺序听课人群的误触反馈、退出率和起播耗时，检查是否打扰正常观看。</div><div><b>衡量投入</b>缺少目录时，首次开启才生成。同一版本的课程复用已生成的章节。抽查标题和跳转位置，估算每次成功定位分摊的生成与校对成本。</div></div>
+<div class="end">我会先看大家能不能更快找对那一段。<br>如果只是多点了几次，或影响顺着看课的人，我会暂停推广。</div></section></main>
+<footer><span>© 2026 熊文 · 宁夏大学　｜　个人作品 · 非官方设计<br>课程、截图中的笔记及品牌标识归各自权利人所有。</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog><button aria-label="关闭截图">×</button><img alt="笔记详情"></dialog>
+<script>
+const $=s=>document.getElementById(s),d=document.querySelector('dialog');
+document.querySelectorAll('figure button').forEach(b=>b.onclick=()=>{d.lastElementChild.src=b.firstElementChild.src;d.lastElementChild.alt=b.firstElementChild.alt;d.showModal()});d.onclick=()=>d.close();
+const data=[[0, "大模型的三层结构"], [191, "Token 序列的概率"], [333, "采样与温度"], [717, "Transformer 与自注意力"], [1188, "注意力与循环结构"], [1522, "预训练与数据配比"], [1855, "后训练与反馈"], [2064, "推理与 KV 缓存"], [2543, "推理时的计算投入"], [2777, "结构化输出与工具调用"], [2985, "上下文工程"], [3235, "递归语言模型"]];
+const total=3315,original='https://www.bilibili.com/video/BV1LaW36WEEk/?p=2&t=';
+let dev=innerWidth<800?0:2,mode=0,closed=false,t=191,prev=-1;
+const time=x=>[Math.floor(x/60),x%60].map(n=>('0'+n).slice(-2)).join(':'),idx=x=>data.findLastIndex(c=>x>=c[0]);
+function follow(i){
+ let list=$('chapters'),box=dev===1?list.parentElement:list,btn=list.children[i];
+ if(!box.clientHeight)return;
+ let r=btn.getBoundingClientRect(),v=box.getBoundingClientRect();
+ if(r.bottom>v.bottom||r.top<v.top)box.scrollTop+=r.top-v.top-box.clientHeight/2+22;
+}
+function render(){
+ const i=idx(t);
+ $('original').href=original+t;
+ if(prev!==i){follow(i);prev=i}
+ $('clock').textContent=time(t)+' / 55:15';$('seek').value=t;
+ $('seek').setAttribute('aria-valuetext',time(t)+' '+data[i][1]);
+ $('line').style.setProperty('--x',100*t/total+'%');
+ [...$('chapters').children].forEach((a,k)=>{a.className=k===i?'on':'';a.setAttribute('aria-current',k===i)})
+}
+function layout(){
+ $('stage').className='stage '+['phone','wide','desktop'][dev]+(mode?'':' basic')+(closed?' closed':'');
+ $('drawer').textContent=closed?'章节':'收起';
+ $('tip').hidden=true;
+ ['device','mode'].forEach((id,n)=>[...$(id).children].forEach((b,k)=>{
+ b.setAttribute('aria-pressed',k===(n?mode:dev));
+ b.onclick=()=>{if(n)mode=k;else dev=k;closed=dev===1;layout()}
+ }));prev=-1;render()
+}
+function jump(at){
+ t=at;closed=dev===1;layout();
+ const f=document.createElement('iframe');
+ f.title='B 站原课 · CS329Z 第二讲 · '+data[idx(t)][1];
+ f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;
+ f.src='https://player.bilibili.com/player.html?bvid=BV1LaW36WEEk&p=2&autoplay=1&muted=1&danmaku=0&t='+t;
+ $('display').replaceChildren(f);
+ if($('display').getBoundingClientRect().top<68)$('display').scrollIntoView({block:'center'})
+}
+$('poster').onclick=()=>jump(t);
+data.forEach(([at,h],i)=>{
+ let a=document.createElement('a');a.href=original+at;a.target='_blank';a.rel='noreferrer';
+ a.innerHTML='<b>'+time(at)+'</b>'+h;
+ a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();jump(at)};
+ $('chapters').appendChild(a);
+ if(i)$('line').insertAdjacentHTML('beforeend','<i style="left:'+100*at/total+'%"></i>')
+});
+$('drawer').onclick=$('close').onclick=()=>{closed=!closed;layout()};
+const s=$('seek'),tip=$('tip');
+function preview(n){tip.hidden=false;tip.textContent=time(n)+' · '+data[idx(n)][1];let m=tip.offsetWidth/2;tip.style.left=Math.max(m,Math.min(s.clientWidth-m,n/total*s.clientWidth))+'px'}
+s.oninput=()=>{let n=+s.value;preview(n);$('line').style.setProperty('--x',100*n/total+'%');$('clock').textContent=time(n)+' / 55:15'};
+s.onchange=()=>jump(+s.value);
+s.onpointermove=e=>{if(!e.buttons){let r=s.getBoundingClientRect();preview(Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*total))}};
+s.onpointercancel=s.onpointerleave=s.onblur=()=>{tip.hidden=true};
+layout()
+</script></html>
