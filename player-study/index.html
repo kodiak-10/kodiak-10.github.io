@@ -120,9 +120,10 @@ footer{line-height:1.8}footer a{white-space:nowrap}
 const $=s=>document.getElementById(s),d=document.querySelector('dialog');
 document.querySelectorAll('figure button').forEach(b=>b.onclick=()=>{d.lastElementChild.src=b.firstElementChild.src;d.lastElementChild.alt=b.firstElementChild.alt;d.showModal()});d.onclick=()=>d.close();
 const data=[[0, "大模型的三层结构"], [191, "Token 序列的概率"], [333, "采样与温度"], [717, "Transformer 与自注意力"], [1188, "注意力与循环结构"], [1522, "预训练与数据配比"], [1855, "后训练与反馈"], [2064, "推理与 KV 缓存"], [2543, "推理时的计算投入"], [2777, "结构化输出与工具调用"], [2985, "上下文工程"], [3235, "递归语言模型"]];
+const mobileView=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
 const total=3315,original='https://www.bilibili.com/video/BV1LaW36WEEk/?p=2&t=';
 let dev=innerWidth<800?0:2,mode=0,closed=false,t=191,prev=-1;
-const time=x=>[Math.floor(x/60),x%60].map(n=>('0'+n).slice(-2)).join(':'),idx=x=>data.findLastIndex(c=>x>=c[0]);
+const time=x=>[Math.floor(x/60),x%60].map(n=>('0'+n).slice(-2)).join(':'),idx=x=>data.reduce((i,c,j)=>x>=c[0]?j:i,0);
 function follow(i){
  let list=$('chapters'),box=dev===1?list.parentElement:list,btn=list.children[i];
  if(!box.clientHeight)return;
@@ -132,6 +133,7 @@ function follow(i){
 function render(){
  const i=idx(t);
  $('original').href=original+t;
+ if(mobileView){$('phoneCover').href=original+t;$('phoneCover').lastElementChild.textContent='▶　去 B 站看原课 · '+time(t)}
  if(prev!==i){follow(i);prev=i}
  $('clock').textContent=time(t)+' / 55:15';$('seek').value=t;
  $('seek').setAttribute('aria-valuetext',time(t)+' '+data[i][1]);
@@ -149,6 +151,7 @@ function layout(){
 }
 function jump(at){
  t=at;closed=dev===1;layout();
+ if(mobileView)return;
  const f=document.createElement('iframe');
  f.title='B 站原课 · CS329Z 第二讲 · '+data[idx(t)][1];
  f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;
@@ -156,11 +159,18 @@ function jump(at){
  $('display').replaceChildren(f);
  if($('display').getBoundingClientRect().top<68)$('display').scrollIntoView({block:'center'})
 }
-$('poster').onclick=()=>jump(t);
+if(mobileView){
+  const cover=document.createElement('a');
+  cover.id='phoneCover';cover.className='frame';cover.rel='noreferrer';cover.target='_blank';
+  cover.innerHTML='<img style="opacity:.69" alt="CS329Z 第二讲课程封面" src="'+document.querySelector('.course img').src+'"><span></span>';
+  $('display').replaceChildren(cover);
+  document.querySelector('#demo p.webonly').textContent='打开「学习模式」，拖动选段条预览主题，点击章节可前往 B 站原课。比如「采样与温度」在 05:33 左右。';
+  document.querySelector('#demo .caption .webonly').textContent='图 3　我在 B 站学习第二讲时的回看场景。手机端链接带有选段时间，具体起播位置由 B 站决定。';
+}else $('poster').onclick=()=>jump(t);
 data.forEach(([at,h],i)=>{
  let a=document.createElement('a');a.href=original+at;a.target='_blank';a.rel='noreferrer';
  a.innerHTML='<b>'+time(at)+'</b>'+h;
- a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();jump(at)};
+ a.onclick=e=>{if(mobileView){jump(at);return}if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();jump(at)};
  $('chapters').appendChild(a);
  if(i)$('line').insertAdjacentHTML('beforeend','<i style="left:'+100*at/total+'%"></i>')
 });
