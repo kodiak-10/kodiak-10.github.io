@@ -1,22 +1,29 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>投递前，先把要求说清楚 · 熊文</title>
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>招聘需求核对助手 · 熊文</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,"PingFang SC",sans-serif;color:#122c45;background:linear-gradient(150deg,#def6ff,white 42%,#fff1f6) fixed}main{width:min(1060px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #cce3ec}small,span,label{color:#46617a;font-size:14px}b,a,strong{color:#007ba5}a{text-decoration:none}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.04em;line-height:1.2;margin:12px 0 22px}em{font-style:normal;color:#008abc}h2,h3,p{margin:0 0 12px}p{color:#405970}article{padding:48px 0 24px;max-width:820px}article p{font-size:18px}.panel,aside,details{background:white;border:1px solid #d4e6ef;border-radius:20px;padding:24px;box-shadow:0 14px 38px #13557009}.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin:15px 0 24px}aside{background:#153450;color:white}aside p,aside small{color:#c8e6fb}button,select{font:inherit;cursor:pointer;border:0;padding:9px 16px;border-radius:10px;background:#e5f6ff;color:#00688f;font-weight:600}select{width:100%;margin:5px 0 18px;background:white;color:#14324c}.go{background:#d93272;color:white}button:hover{filter:brightness(.94)}.item{border-bottom:1px solid #e4edf3;padding:14px 0}.msg{padding:12px;background:#fff1f5;color:#ab2455;margin:18px 0 0;border-radius:10px}.ok{background:#e5faf6;color:#066452}details{margin:12px 0;padding:18px 24px}summary{cursor:pointer;font-weight:bold}details p,details table{margin-top:14px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #e1edf4}footer{margin-top:36px}#result{font-size:14px}button:disabled{opacity:.7} @media(max-width:720px){.grid{grid-template-columns:1fr}.panel,aside,details{padding:17px}article{padding-top:28px}article p{font-size:16px}.item button{font-size:14px}header small{display:none}td{font-size:13px}}
-</style>
+#review{margin:0 0 36px}#review h3{margin-top:10px}.pick{background:#f1f6f9;color:#375067;margin:4px 6px 4px 0}.pick[aria-pressed=true]{background:#007da8;color:white}#review blockquote{margin:16px 0;padding:14px 18px;background:#ffffff12;border-left:3px solid #ff80ad;font-size:20px}#review .grid{margin-bottom:0}#review label{color:#26415b;font-weight:bold}#answer{border:1px solid #c4dbe6;font-size:15px;margin:6px 0 13px}#decision{margin-top:16px;padding:16px;background:#eef9ff;border-radius:12px}#decision p{margin:0}.go:disabled{background:#75879c;cursor:default}#review aside b{color:#81dbff}#review aside{padding:22px}#review .panel{box-shadow:none}#review .grid{grid-template-columns:1fr 1.3fr}@media(max-width:720px){#review .grid{grid-template-columns:1fr}#review{padding:14px}.pick{font-size:14px;padding:8px}} </style>
 <main><header><strong>熊文　/　宁夏大学</strong><small>人力资源产品设计　·　招聘流程</small><a href="#qa">查看验收用例 ↓</a></header>
-<article><b>01　/　一次真实的投递经历</b><h1>投递前，<em>先把要求说清楚。</em></h1>
+<article><b>01　/　一次真实的投递经历</b><h1>岗位发布前，<br><em>AI 能替 HR 多问哪一句？</em></h1>
 <p>我在实习僧投递时，准备好了中文简历，提交时才发现还需要英文版。再看岗位详情，「简历要求」一栏其实写了「中文、英文」。这两个词，究竟代表任选一份，还是两份都要交？</p>
-<p>我想让招聘人员只配置一次要求，岗位详情、材料清单和提交校验都照着同一条规则执行。</p><small>依据为个人经历及岗位截图。以下为独立设计，规则和数据均为模拟，未接入企业系统。</small></article>
-<nav><h2>02　/　换一条规则，试投一次</h2><button id="reset">重置场景 ↺</button></nav>
+<p>如果我来设计招聘系统，会把这次追问提前到 HR 发布岗位之前。用人经理说的是一句话，系统要填的却是几个选项。AI 可以先标出原文里没说清的地方，再由 HR 核实答案。</p><small>依据为个人经历及岗位截图。以下为个人概念设计。AI 输出为预设样例，未接入模型或企业系统。</small></article>
+<h2>02　/　招聘需求核对助手</h2>
+<div class="panel" id="review"><div id="topics"></div>
+<div class="grid"><aside><b>岗位原文　/　实习僧截图节选</b><blockquote id="source"></blockquote><small id="context"></small><hr style="opacity:.2"><h3>如果直接填进系统</h3><p id="risk"></p></aside>
+<div class="panel"><b>✦ AI 追问草稿　·　样例</b><h3 id="question"></h3><label for="answer">模拟业务方答复</label><select id="answer"></select>
+<button class="go" id="confirm">HR 确认并生成文案</button></div></div>
+<div id="decision" aria-live="polite"></div></div>
+<details open><summary>为什么这里值得试 AI？</summary><p>如果 HR 已经明确选择「两份必交」，普通表单就够了。AI 能提供的额外帮助，是在散落的描述里找出「优先」「至少」「任选」这类容易误读的词，把原句和待确认问题放在一起，让 HR 能快速核对。</p><p>我会要求模型逐条返回原句、来源字段、可能的解读和追问。系统先检查引用能否在原文中找到。没有依据、来源互相矛盾或模型不可用时，留给 HR 手填，禁止自动补上硬性限制。确认后的字段用固定规则生成页面提示。</p></details>
+<details><summary>怎么判断 AI 真的帮到了 HR？</summary><p>先请两名招聘人员分别标注脱敏岗位里的歧义和必须追问的问题，对分歧达成一致。让同一组 HR 交替使用普通表单和 AI 辅助表单，处理难度相近的不同岗位。记录从拿到需求到确认文案的耗时，以及应追问却漏掉的问题数占比。</p><p>单独检查把「优先」误写成「必需」的次数。若出现未经确认的硬性要求进入发布稿，暂停发布联动，回查原句、建议与确认记录。若节省的时间抵不过核对成本，只保留结构化表单。以上为验证计划。</p></details>
+<br><nav><h2>03　/　换一条规则，试投一次</h2><button id="reset">重置场景 ↺</button></nav>
 <div class="grid" id="demo"><aside><small>招聘人员　/　岗位设置</small><h2>人力资源产品实习生</h2><label style="color:white" for="rule">简历提交要求</label>
 <select id="rule"><option value="both">中英文各一份</option><option value="one">中文或英文任选一份</option><option value="cn">仅需中文</option></select>
 <p id="desc"></p><hr style="opacity:.2"><small>岗位详情预览</small><h3 id="preview"></h3><small>切换规则会立即更新右侧清单，保留已选文件。实际发布需经招聘负责人确认。</small></aside>
 <div class="panel"><div class="row"><h3>候选人　/　投递材料</h3><b id="progress"></b></div><small>点击添加或移除模拟文件，无需上传真实简历。</small><div id="files"></div><p id="msg" role="status"></p><div class="row" style="margin-top:16px"><button id="save">保存草稿</button><button class="go" id="send">模拟提交 →</button></div><div id="result" role="status"></div></div></div>
-<h2>03　/　从业务反馈到验收</h2>
+<h2>04　/　从业务反馈到验收</h2>
 <details open><summary>需求评审　·　先问清三个例外</summary><p>招聘负责人需确认，双语合并在同一份 PDF 能否接受？在途草稿遇到规则变更怎么办？英文版能否后补？</p><p>本版假设双语各占一个材料位，不支持先投后补。草稿保留已选文件，恢复时按最新要求重算。正式提交时服务端复核规则版本，若有更新，先展示差异，请候选人重新确认。仅校验材料位，文件内容由招聘人员复核。</p></details>
 <details open id="qa"><summary>回归清单　·　点击载入用例，查看页面反馈</summary><table><thead><tr><th>要求</th><th>已有材料</th><th>预期结果</th><th>操作</th></tr></thead><tbody id="cases"></tbody></table></details>
 <details><summary>问题台账　·　HR-01　切换规则后提示未更新</summary><p>模拟缺陷，待验证。复现步骤为选择「任选一份」，添加中文后改为「各一份」。若仍提示可提交，记录规则版本和复现步骤，交研发核对前后端校验逻辑。</p><p>产品确认在途草稿口径，研发修改后交测试覆盖切换、恢复和重复提交。招聘负责人核对岗位文案，测试附上复测结果后再关闭。记录中不附候选人简历。</p></details>
 <details><summary>更新说明　·　招聘人员和候选人分别怎么用</summary><p>招聘端发布前选择材料要求，检查岗位详情预览。旧岗位若只写了「中文、英文」，需负责人确认含义后再迁移。</p><p>候选人若暂缺英文简历，可保存草稿，补齐后再提交。演示草稿仅保留在当前页面，刷新即清空。</p></details>
-<details><summary>AI 辅助　·　把一句含糊的需求转成评审问题</summary><p>输入示例「这个岗位要中英文简历」。让 AI 只用去掉个人信息的岗位文本，列出可能的解释和对应测试条件。草稿应同时保留「任选」与「各一份」，标记待确认。由 HR 决定规则，系统按确认值校验。原型未调用模型。</p></details>
 <details open><summary>验证计划　·　值得做吗？</summary><p>一份岗位截图无法证明问题有多普遍。我会先请近期投递过双语岗位的同学复述要求，再请招聘人员核对答案，区分看漏提示、理解有误和暂时没有材料。</p><p>在同一要求下对比原文与明确清单，观察首次说对要求的人数占比、因缺件被拦截的投递人数占比和最终完成率。如果理解正确却仍缺材料，优先评估草稿恢复。以上尚未开展。</p></details>
 <footer><b>© 熊文　·　宁夏大学</b><span>个人概念作品　/　非哔哩哔哩或实习僧官方项目</span></footer></main>
 <script>
@@ -40,4 +47,29 @@ const tests=[['both',1,'缺英文'],['both',2,'缺中文'],['both',3,'可提交'
 tests.forEach(([r,f,t],i)=>$('cases').insertAdjacentHTML('beforeend','<tr><td>'+({both:'各一份',one:'任选',cn:'仅中文'})[r]+'</td><td>'+['无','中文','英文','双语'][f]+'</td><td>'+t+'</td><td><button data-n="'+i+'">载入</button></td></tr>'))
 $('cases').onclick=e=>{if(e.target.dataset.n!=null){load(...tests[e.target.dataset.n]);$('demo').scrollIntoView()}}
 paint()
+const items=[
+['简历语言','简历要求　中文、英文','来源　投递要求。这里只列出了语言。','将两种语言直接设为必交，可能挡住原本符合要求的候选人。','中文和英文需要各交一份，还是任选一份就能投？',['两份都要','任选一份'],[rules.both,rules.one]],
+['实习周期','可长期实习优先（至少 3 个月）','来源　工作要求。岗位摘要另列「3 个月」。','把长期优先写成超过三个月才能投，会让恰好有三个月时间的人误判。','能实习满三个月的人是否符合最低要求？',['满三个月即可，长期优先','三个月是期望，短期也可沟通'],['至少实习 3 个月，可长期实习者优先。','期望实习 3 个月，时间较短可与招聘方沟通。原文需同步修订。']],
+['专业要求','本科及以上在读，人力资源、信息管理、计算机等相关专业优先','来源　工作要求。我自己是运动训练专业，也会关心这一条。','把专业偏好转成系统拦截条件，会把“优先”改成“必须”。','相关专业是偏好，还是另有必须满足的条件？',['相关专业优先，其他专业也可投','另有硬性条件，尚未提供清单'],['本科及以上在读，相关专业优先，其他专业也可投。','待补充具体要求，暂不生成发布稿。']]]
+let active=0
+function clearDecision(){
+ $('confirm').disabled=!$('answer').value
+ $('decision').textContent=$('answer').value?'待 HR 核对，尚未应用。':'待业务方答复 · 保留原文，不自动设置门槛。'
+}
+function choose(i){
+ active=i
+ const [name,src,ctx,risk,question,choices]=items[i]
+ for(const [k,v] of Object.entries({source:src,context:ctx,risk,question}))$(k).textContent=v
+ $('answer').replaceChildren(new Option('尚未确认',''),...choices.map((t,j)=>new Option(t,String(j))))
+ Array.from($('topics').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ clearDecision()
+}
+items.forEach(([title],i)=>{let b=document.createElement('button');b.className='pick';b.textContent=title;b.onclick=()=>choose(i);$('topics').append(b)})
+$('answer').onchange=clearDecision
+$('confirm').onclick=()=>{
+ const v=Number($('answer').value),pending=active===2&&v===1
+ if(active===0){rule.value=v?'one':'both';paint()}
+ $('decision').innerHTML='<b>'+(pending?'仍需追问': '候选人端文案预览')+'</b><p>'+items[active][6][v]+'</p>'+(active===0?'<a href="#demo">已同步到下方试投区，查看结果 ↓</a>':'')
+}
+choose(0)
 </script></html>
