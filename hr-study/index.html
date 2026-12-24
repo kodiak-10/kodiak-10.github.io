@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>投递前，先把要求说清楚 · 熊文</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,"PingFang SC",sans-serif;color:#122c45;background:linear-gradient(150deg,#def6ff,white 42%,#fff1f6) fixed}main{width:min(1060px,92%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #cce3ec}small,span,label{color:#46617a;font-size:14px}b,a,strong{color:#007ba5}a{text-decoration:none}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.04em;line-height:1.2;margin:12px 0 22px}em{font-style:normal;color:#008abc}h2,h3,p{margin:0 0 12px}p{color:#405970}article{padding:48px 0 24px;max-width:820px}article p{font-size:18px}.panel,aside,details{background:white;border:1px solid #d4e6ef;border-radius:20px;padding:24px;box-shadow:0 14px 38px #13557009}.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin:15px 0 24px}aside{background:#153450;color:white}aside p,aside small{color:#c8e6fb}button,select{font:inherit;cursor:pointer;border:0;padding:9px 16px;border-radius:10px;background:#e5f6ff;color:#00688f;font-weight:600}select{width:100%;margin:5px 0 18px;background:white;color:#14324c}.go{background:#d93272;color:white}button:hover{filter:brightness(.94)}.item{border-bottom:1px solid #e4edf3;padding:14px 0}.msg{padding:12px;background:#fff1f5;color:#ab2455;margin:18px 0 0;border-radius:10px}.ok{background:#e5faf6;color:#066452}details{margin:12px 0;padding:18px 24px}summary{cursor:pointer;font-weight:bold}details p,details table{margin-top:14px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #e1edf4}footer{margin-top:36px}#result{font-size:14px}button:disabled{opacity:.7} @media(max-width:720px){.grid{grid-template-columns:1fr}.panel,aside,details{padding:17px}article{padding-top:28px}article p{font-size:16px}.item button{font-size:14px}header small{display:none}td{font-size:13px}}
+</style>
+<main><header><strong>熊文　/　宁夏大学</strong><small>人力资源产品设计　·　招聘流程</small><a href="#qa">查看验收用例 ↓</a></header>
+<article><b>01　/　一次真实的投递经历</b><h1>投递前，<em>先把要求说清楚。</em></h1>
+<p>我在实习僧投递时，准备好了中文简历，提交时才发现还需要英文版。再看岗位详情，「简历要求」一栏其实写了「中文、英文」。这两个词，究竟代表任选一份，还是两份都要交？</p>
+<p>我想让招聘人员只配置一次要求，岗位详情、材料清单和提交校验都照着同一条规则执行。</p><small>依据为个人经历及岗位截图。以下为独立设计，规则和数据均为模拟，未接入企业系统。</small></article>
+<nav><h2>02　/　换一条规则，试投一次</h2><button id="reset">重置场景 ↺</button></nav>
+<div class="grid" id="demo"><aside><small>招聘人员　/　岗位设置</small><h2>人力资源产品实习生</h2><label style="color:white" for="rule">简历提交要求</label>
+<select id="rule"><option value="both">中英文各一份</option><option value="one">中文或英文任选一份</option><option value="cn">仅需中文</option></select>
+<p id="desc"></p><hr style="opacity:.2"><small>岗位详情预览</small><h3 id="preview"></h3><small>切换规则会立即更新右侧清单，保留已选文件。实际发布需经招聘负责人确认。</small></aside>
+<div class="panel"><div class="row"><h3>候选人　/　投递材料</h3><b id="progress"></b></div><small>点击添加或移除模拟文件，无需上传真实简历。</small><div id="files"></div><p id="msg" role="status"></p><div class="row" style="margin-top:16px"><button id="save">保存草稿</button><button class="go" id="send">模拟提交 →</button></div><div id="result" role="status"></div></div></div>
+<h2>03　/　从业务反馈到验收</h2>
+<details open><summary>需求评审　·　先问清三个例外</summary><p>招聘负责人需确认，双语合并在同一份 PDF 能否接受？在途草稿遇到规则变更怎么办？英文版能否后补？</p><p>本版假设双语各占一个材料位，不支持先投后补。草稿保留已选文件，恢复时按最新要求重算。正式提交时服务端复核规则版本，若有更新，先展示差异，请候选人重新确认。仅校验材料位，文件内容由招聘人员复核。</p></details>
+<details open id="qa"><summary>回归清单　·　点击载入用例，查看页面反馈</summary><table><thead><tr><th>要求</th><th>已有材料</th><th>预期结果</th><th>操作</th></tr></thead><tbody id="cases"></tbody></table></details>
+<details><summary>问题台账　·　HR-01　切换规则后提示未更新</summary><p>模拟缺陷，待验证。复现步骤为选择「任选一份」，添加中文后改为「各一份」。若仍提示可提交，记录规则版本和复现步骤，交研发核对前后端校验逻辑。</p><p>产品确认在途草稿口径，研发修改后交测试覆盖切换、恢复和重复提交。招聘负责人核对岗位文案，测试附上复测结果后再关闭。记录中不附候选人简历。</p></details>
+<details><summary>更新说明　·　招聘人员和候选人分别怎么用</summary><p>招聘端发布前选择材料要求，检查岗位详情预览。旧岗位若只写了「中文、英文」，需负责人确认含义后再迁移。</p><p>候选人若暂缺英文简历，可保存草稿，补齐后再提交。演示草稿仅保留在当前页面，刷新即清空。</p></details>
+<details><summary>AI 辅助　·　把一句含糊的需求转成评审问题</summary><p>输入示例「这个岗位要中英文简历」。让 AI 只用去掉个人信息的岗位文本，列出可能的解释和对应测试条件。草稿应同时保留「任选」与「各一份」，标记待确认。由 HR 决定规则，系统按确认值校验。原型未调用模型。</p></details>
+<details open><summary>验证计划　·　值得做吗？</summary><p>一份岗位截图无法证明问题有多普遍。我会先请近期投递过双语岗位的同学复述要求，再请招聘人员核对答案，区分看漏提示、理解有误和暂时没有材料。</p><p>在同一要求下对比原文与明确清单，观察首次说对要求的人数占比、因缺件被拦截的投递人数占比和最终完成率。如果理解正确却仍缺材料，优先评估草稿恢复。以上尚未开展。</p></details>
+<footer><b>© 熊文　·　宁夏大学</b><span>个人概念作品　/　非哔哩哔哩或实习僧官方项目</span></footer></main>
+<script>
+const $=s=>document.getElementById(s),rule=$('rule'),names=['中文','英文'],rules={both:'请分别上传中文、英文简历各一份',one:'中文或英文简历任选一份即可',cn:'请上传一份中文简历'}
+let files=1,draft=null,done=false
+function paint(submit=false){
+ const r=rule.value,mask=r==='cn'?1:3,n=(files&1)+((files&mask)>>1),need=r==='both'?2:1,ok=n>=need
+ $('preview').textContent=rules[r];$('desc').textContent=r==='one'?'两种语言都接受，任一份就满足要求。':r==='both'?'缺少任意一份时提示补齐，允许先保存草稿。':'英文材料不计入本岗位的提交清单。'
+ $('progress').textContent=Math.min(n,need)+' / '+need+' 已满足'
+ $('files').innerHTML=names.slice(0,mask===1?1:2).map((x,i)=>'<div class="item row"><div>'+x+'简历<br><small>'+((files>>i)&1?x+'简历.pdf':'尚未添加')+'</small></div><button data-i="'+i+'">'+((files>>i)&1?'移除':'添加')+x+'版</button></div>').join('')
+ $('msg').className='msg'+(ok?' ok':'')
+ $('msg').textContent=ok?(submit?'模拟提交成功，未发送任何文件。':'材料已齐，可以提交。'):(submit?'未提交。':'')+(r==='one'?rules.one:'请补充'+names.filter((x,i)=>mask&(1<<i)&&!(files&(1<<i))).join('和')+'简历。')
+ done=ok&&submit;$('send').disabled=done;$('send').textContent=done?'已模拟提交':'模拟提交 →'
+}
+$('files').onclick=e=>{if(e.target.dataset.i!=null){files^=1<<e.target.dataset.i;paint()}}
+rule.onchange=()=>paint();$('send').onclick=()=>paint(true)
+$('save').onclick=()=>{draft=files;$('result').innerHTML='草稿已暂存，刷新后清空。 <button id="restore">恢复</button>';$('restore').onclick=()=>{files=draft;paint()}}
+function load(r,f){rule.value=r;files=f;draft=null;$('result').innerHTML='';paint()}
+$('reset').onclick=()=>load('both',1)
+const tests=[['both',1,'缺英文'],['both',2,'缺中文'],['both',3,'可提交'],['one',0,'缺任一份'],['one',2,'可提交'],['cn',0,'缺中文']]
+tests.forEach(([r,f,t],i)=>$('cases').insertAdjacentHTML('beforeend','<tr><td>'+({both:'各一份',one:'任选',cn:'仅中文'})[r]+'</td><td>'+['无','中文','英文','双语'][f]+'</td><td>'+t+'</td><td><button data-n="'+i+'">载入</button></td></tr>'))
+$('cases').onclick=e=>{if(e.target.dataset.n!=null){load(...tests[e.target.dataset.n]);$('demo').scrollIntoView()}}
+paint()
+</script></html>
